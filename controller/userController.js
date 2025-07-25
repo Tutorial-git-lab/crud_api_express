@@ -1,8 +1,8 @@
-import studentModel from "../models/crudSchema.js";
+import userModel from "../models/userSchema.js";
 
 const getAllRecord = async (req, res) => {
   try {
-    const data = await studentModel.find({});
+    const data = await userModel.find({});
     res.send(data);
   } catch (error) {
     console.log(error.message);
@@ -11,13 +11,12 @@ const getAllRecord = async (req, res) => {
 
 const createNewRecord = async (req, res) => {
   try {
-    const { name, age, city, fees } = req.body;
+    const { name, email, password } = req.body;
 
-    const data = await studentModel({
+    const data = await userModel({
       name: name,
-      age: age,
-      city: city,
-      fees: fees,
+      email: email,
+      password: password,
     });
     if (data) {
       await data.save();
@@ -35,10 +34,7 @@ const readRecordById = (req, res) => {
 
 const updateRecordById = async (req, res) => {
   try {
-    const result = await studentModel.findByIdAndUpdate(
-      req.params.id,
-      req.body
-    );
+    const result = await userModel.findByIdAndUpdate(req.params.id, req.body);
     res.send(result);
   } catch (error) {
     console.log(error.message);
@@ -47,7 +43,7 @@ const updateRecordById = async (req, res) => {
 
 const deleteRecordById = async (req, res) => {
   try {
-    const result = await studentModel.findByIdAndDelete(req.params.id);
+    const result = await userModel.findByIdAndDelete(req.params.id);
     res.send(result);
   } catch (error) {
     console.log(error.message);
