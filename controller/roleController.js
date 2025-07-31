@@ -1,4 +1,4 @@
-import roleModel from "../models/roleSchema.js";
+import roleModel from "../models/roleModel.js";
 
 const getAllRecord = async (req, res) => {
   try {
@@ -32,7 +32,9 @@ const readRecordById = (req, res) => {
 
 const updateRecordById = async (req, res) => {
   try {
-    const result = await roleModel.findByIdAndUpdate(req.params.id, req.body);
+    const result = await roleModel.findByIdAndUpdate(req.params.id, req.body, {
+      new: true,
+    });
     res.send(result);
   } catch (error) {
     console.log(error.message);

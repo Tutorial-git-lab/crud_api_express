@@ -1,4 +1,4 @@
-import userRoleModel from "../models/userRoleSchema.js";
+import userRoleModel from "../models/userRoleModel.js";
 
 const getAllRecord = async (req, res) => {
   try {

@@ -1,4 +1,4 @@
-import userModel from "../models/userSchema.js";
+import userModel from "../models/userModel.js";
 
 const getAllRecord = async (req, res) => {
   try {
