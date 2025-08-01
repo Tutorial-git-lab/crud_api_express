@@ -10,7 +10,9 @@ import roleRoute from "./routes/roleRoute.js";
 import userRoute from "./routes/userRoute.js";
 import userRoleRoute from "./routes/userRoleRoute.js";
 import customerRoute from "./routes/customerRoute.js";
-
+import bodyParser from "body-parser";
+import router from "./routes/auth.js";
+import "./config/passport.js";
 dotenv.config();
 const app = express();
 const port = 5000;
@@ -31,6 +33,7 @@ app.use(
     credentials: true,
   })
 );
+app.use(bodyParser.json());
 if (!process.env.SESSION_SECRET) {
   console.error("❌ SESSION_SECRET is missing in .env");
   process.exit(1);
@@ -46,6 +49,32 @@ app.use(
 
 app.use(passport.initialize());
 app.use(passport.session());
+
+// Home page
+app.get("/", (req, res) => {
+  res.send(`<h2>Welcome</h2><a href="/auth/facebook">Login with Facebook</a>`);
+});
+
+// Facebook login route
+app.get("/auth/facebook", passport.authenticate("facebook"));
+
+// Facebook callback
+app.get(
+  "/auth/facebook/callback",
+  passport.authenticate("facebook", {
+    successRedirect: "/profile",
+    failureRedirect: "/login",
+  })
+);
+
+// Protected route
+app.get("/profile", isAuthenticated, (req, res) => {
+  res.send(`
+    <h1>Hello, ${req.user.displayName}</h1>
+    <img src="${req.user.photos?.[0]?.value}" alt="Profile" width="100"/>
+    <p><a href="/logout">Logout</a></p>
+  `);
+});
 
 // Auth routes
 app.get(
@@ -90,11 +119,18 @@ app.get("/logout", (req, res) => {
     res.redirect("/");
   });
 });
+
+// Middleware to check login
+function isAuthenticated(req, res, next) {
+  if (req.isAuthenticated()) return next();
+  res.redirect("/auth/facebook");
+}
 // Routes
 app.use("/api/user", userRoute);
 app.use("/api/role", roleRoute);
 app.use("/api/userRole", userRoleRoute);
 app.use("/api/customer", customerRoute);
+app.use("/api/auth", router);
 // Start Server
 app.listen(port, () => {
   console.log(`Server is running at port: ${port}`);

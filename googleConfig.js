@@ -6,6 +6,6 @@ const GOOGLE_CLIENT_SECRET = GOCSPX - M0aOxHpG29dEgPT01WYCVtMWxd1k;
 
 exports.oauth2client = new google.auth.oauth2(
   GOOGLE_CLIENT_ID,
-  GOOGLE_CLIENT_SECRE,
+  GOOGLE_CLIENT_SECRET,
   "postmessege"
 );
